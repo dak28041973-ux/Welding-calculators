@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Калькулятор сварки</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>⚙️ Калькулятор сварки</h1>
+
+        <label for="material">1. Вид материала</label>
+        <select id="material">
+            <optgroup label="Чёрные металлы">
+                <option value="steel_3" data-density="7850" data-price="70">Сталь Ст3 (листовая, 70 ₽/кг)</option>
+                <option value="steel_20" data-density="7850" data-price="85">Сталь 20 (конструкционная, 85 ₽/кг)</option>
+                <option value="steel_45" data-density="7820" data-price="110">Сталь 45 (качественная, 110 ₽/кг)</option>
+                <option value="galvanized" data-density="7850" data-price="95">Оцинкованная сталь (95 ₽/кг)</option>
+            </optgroup>
+            <optgroup label="Нержавеющие стали">
+                <option value="stainless_304" data-density="7900" data-price="320">Нержавейка AISI 304 (320 ₽/кг)</option>
+                <option value="stainless_316" data-density="8000" data-price="450">Нержавейка AISI 316 (450 ₽/кг)</option>
+            </optgroup>
+            <optgroup label="Цветные металлы">
+                <option value="aluminum" data-density="2700" data-price="300">Алюминий (300 ₽/кг)</option>
+                <option value="aluminum_amg" data-density="2650" data-price="380">Алюминий АМг (380 ₽/кг)</option>
+                <option value="copper" data-density="8960" data-price="850">Медь (850 ₽/кг)</option>
+                <option value="brass" data-density="8500" data-price="700">Латунь (700 ₽/кг)</option>
+                <option value="titanium" data-density="4500" data-price="2500">Титан (2500 ₽/кг)</option>
+            </optgroup>
+        </select>
+
+        <label>2. Размер одного листа (мм) и количество</label>
+        <div class="row">
+            <input type="number" id="length" placeholder="Длина" value="0" min="0">
+            <input type="number" id="width" placeholder="Ширина" value="0" min="0">
+            <input type="number" id="thickness" placeholder="Толщина" value="0" min="0" step="0.5">
+            <input type="number" id="quantity" placeholder="Кол-во" value="0" min="1" step="1">
+        </div>
+
+        <label for="weldType">3. Вид сварки</label>
+        <select id="weldType">
+            <option value="mig" data-consumption="0.15" data-price="400">MIG/MAG (проволока)</option>
+            <option value="tig" data-consumption="0.05" data-price="600">TIG (вольфрам)</option>
+            <option value="mma" data-consumption="0.25" data-price="250">РДС (электроды)</option>
+        </select>
+
+        <div class="result">
+            <p>Общий вес: <span id="weight">0</span> кг</p>
+            <p>Стоимость материала: <span id="matCost">0</span> ₽</p>
+            <p>Расход присадки: <span id="consCost">0</span> ₽</p>
+            <p class="total">Итого: <span id="totalCost">0</span> ₽</p>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='main.js') }}"></script>
+</body>
+</html>
